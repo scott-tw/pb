@@ -1,0 +1,455 @@
+<!-- 由 國際交流系統/tools/產生家長與交流頁.js 自動產生，請勿直接修改（來源：交流頁/Index.html、共用/Viewer.html） -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>安平×塩竈 交流ページ</title>
+<script>
+// 以背景 POST 取代 google.script.run（只開放 Apps Script 端 API_FNS 列出的函式，每個函式仍會驗證代碼）
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbwnBKTppNJfH3Hski7UW8OLFDTxDEF11s8KG2epZmPOQwFigtSNnNO53ctUAmGCxfXFLw/exec";
+  function call(fn, args, ok, bad) {
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow', credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (o) { if (o && o.ok) { if (ok) ok(o.val); } else if (bad) bad(new Error((o && o.err) || '系統忙碌中，請稍後再試。')); })
+      .catch(function () { if (bad) bad(new Error('連線失敗，請檢查網路後再試一次。')); });
+  }
+  function mk(ok, bad) {
+    return new Proxy({}, { get: function (t, k) {
+      if (k === 'withSuccessHandler') return function (f) { return mk(f, bad); };
+      if (k === 'withFailureHandler') return function (f) { return mk(ok, f); };
+      return function () { call(k, Array.prototype.slice.call(arguments), ok, bad); };
+    } });
+  }
+  window.google = { script: { run: mk(null, null) } };
+})();
+</script>
+<style>
+  :root { --main: #1a5f8f; --main-l: #e7f1f8; --jp: #b3261e; --jp-l: #fbeaea; --ng: #c5221f; --ok: #137333; --bg: #f5f6f8; --line: #e3e5e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Hiragino Sans", "PingFang TC", "Microsoft JhengHei", "Noto Sans JP", "Noto Sans TC", sans-serif; background: var(--bg); color: #222; font-size: 16px; }
+  header { background: var(--main); color: #fff; padding: 10px 16px; position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  header h1 { font-size: 17px; margin: 0; }
+  header button { background: rgba(255,255,255,.2); padding: 6px 12px; }
+  main { padding: 14px; max-width: 760px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 10px 14px; background: var(--main); color: #fff; cursor: pointer; }
+  button.ghost { background: var(--main-l); color: var(--main); }
+  button:disabled { opacity: .5; }
+  a.btn { display: inline-block; text-decoration: none; border-radius: 10px; padding: 10px 14px; background: var(--main-l); color: var(--main); margin-left: 6px; }
+  .hint { color: #5f6368; font-size: 14px; }
+  .f { font-weight: 600; margin-bottom: 6px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
+  .tabs button { flex: 0 0 auto; padding: 8px 12px; background: #fff; color: var(--main); border: 1px solid var(--line); line-height: 1.25; }
+  .tabs button.on { background: var(--main); color: #fff; }
+  .tabs small { display: block; font-size: 12px; opacity: .8; }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .gi { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #ddd; cursor: pointer; }
+  .gi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gi .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #666; }
+  .gi .kind { position: absolute; right: 4px; top: 4px; font-size: 11px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 0 5px; }
+  .cap { font-size: 13px; color: #333; margin-top: 3px; line-height: 1.35; }
+  .work { margin-bottom: 4px; }
+  .place { margin: 14px 0 6px; font-weight: 600; color: var(--main); }
+  .post .src { display: inline-block; font-size: 12px; border-radius: 6px; padding: 1px 8px; margin-right: 6px; background: var(--main-l); color: var(--main); }
+  .post.jp .src { background: var(--jp-l); color: var(--jp); }
+  .post .body { white-space: pre-wrap; line-height: 1.6; margin: 8px 0; }
+  .post .alt { white-space: pre-wrap; line-height: 1.6; color: #444; border-left: 3px solid var(--line); padding-left: 10px; margin: 8px 0; font-size: 15px; }
+  .badge { display: inline-block; font-size: 12px; border-radius: 6px; padding: 1px 8px; margin-left: 6px; background: #fff3cd; color: #7a5b00; }
+  .badge.ret { background: #fde8e7; color: var(--ng); }
+  textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid #c9ccd1; border-radius: 8px; min-height: 110px; }
+  .thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+  .thumbs .t { position: relative; width: 76px; height: 76px; border-radius: 8px; overflow: hidden; background: #ddd; }
+  .thumbs .t img { width: 100%; height: 100%; object-fit: cover; }
+  .thumbs .t button { position: absolute; right: 2px; top: 2px; padding: 0 6px; background: rgba(0,0,0,.6); font-size: 13px; }
+  .msg { padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-size: 15px; background: #fde8e7; color: var(--ng); }
+  .msg.ok { background: #e6f4ea; color: var(--ok); }
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+<header><h1 id="hTitle"></h1><button id="btnLang" type="button"></button></header>
+<main>
+  <div id="globalMsg"></div>
+  <div id="app" class="hidden">
+    <div class="tabs" id="mainTabs">
+      <button data-v="vPosts" class="on" id="tPosts"></button>
+      <button data-v="vWorks" id="tWorks"></button>
+      <button data-v="vVideos" id="tVideos" class="hidden"></button>
+    </div>
+
+    <section id="vPosts">
+      <div class="card" id="newPostCard">
+        <div class="f" id="lNew"></div>
+        <div class="hint" id="lNewHint"></div><p></p>
+        <label class="hint" id="lJa" for="pJa"></label>
+        <textarea id="pJa" maxlength="1000"></textarea><p></p>
+        <label class="hint" id="lZh" for="pZh"></label>
+        <textarea id="pZh" maxlength="1000" style="min-height:70px"></textarea>
+        <div class="thumbs" id="pThumbs"></div>
+        <input type="file" id="pFile" accept="image/*" multiple class="hidden">
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="btnPick" class="ghost" type="button"></button><button id="btnPost" type="button"></button></div>
+        <div id="postMsg"></div>
+      </div>
+      <div id="postList"></div>
+    </section>
+
+    <section id="vWorks" class="hidden">
+      <p class="hint" id="lWorksHint"></p>
+      <div id="days" class="tabs"></div>
+      <div id="dayList"></div>
+    </section>
+
+    <section id="vVideos" class="hidden"><div id="videoList"></div></section>
+
+    <p class="hint" id="lFoot"></p>
+  </div>
+</main>
+<!-- 看大圖／播影片（交流平台與管理後台共用，兩邊放相同的檔案）。
+     需要主頁面提供：rv(函式名稱, 參數…) 回傳 Promise、esc()。
+     檔案由後端分段讀出再在手機上組回來，雲端硬碟不必開分享。 -->
+<style>
+  .vwr { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 50; display: flex; flex-direction: column; color: #fff; }
+  .vwr-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; gap: 8px; }
+  .vwr-bar button { background: rgba(255,255,255,.2); color: #fff; padding: 8px 14px; }
+  .vwr-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 6px; }
+  .vwr-body img, .vwr-body video { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .vwr-load { text-align: center; width: 80%; max-width: 360px; font-size: 15px; }
+  .vwr-load progress { width: 100%; height: 12px; margin-top: 8px; }
+  .vwr-nav { display: flex; justify-content: space-between; padding: 10px 12px 18px; }
+  .vwr-nav button { background: rgba(255,255,255,.2); color: #fff; padding: 10px 22px; font-size: 20px; }
+</style>
+<div id="vwr" class="vwr hidden">
+  <div class="vwr-bar"><span id="vwrInfo"></span><button id="vwrClose" type="button">關閉</button></div>
+  <div class="vwr-body" id="vwrBody"></div>
+  <div class="vwr-nav"><button id="vwrPrev" type="button">‹ 上一個</button><button id="vwrNext" type="button">下一個 ›</button></div>
+</div>
+<script>
+var VW = { rec: null, idx: 0, n: 0, kind: '', seq: 0, photos: {}, videoUrl: null };
+
+/** 開啟檢視器：recordId 紀錄、index 第幾個檔案、count 檔案數、kind 照片／影片。 */
+function openViewer(recordId, index, count, kind) {
+  VW.rec = recordId; VW.idx = index || 0; VW.n = count || 1; VW.kind = kind;
+  document.getElementById('vwr').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  vwShow();
+}
+
+function vwClose() {
+  VW.seq++;
+  document.getElementById('vwr').classList.add('hidden');
+  document.getElementById('vwrBody').innerHTML = '';
+  document.body.style.overflow = '';
+  if (VW.videoUrl) { URL.revokeObjectURL(VW.videoUrl); VW.videoUrl = null; }
+}
+
+function vwB64(s) {
+  var bin = atob(s), arr = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+async function vwShow() {
+  var seq = ++VW.seq, body = document.getElementById('vwrBody');
+  document.getElementById('vwrInfo').textContent = VW.kind + (VW.n > 1 ? '　' + (VW.idx + 1) + '／' + VW.n : '');
+  document.getElementById('vwrPrev').style.visibility = VW.idx > 0 ? 'visible' : 'hidden';
+  document.getElementById('vwrNext').style.visibility = VW.idx < VW.n - 1 ? 'visible' : 'hidden';
+  if (VW.videoUrl) { URL.revokeObjectURL(VW.videoUrl); VW.videoUrl = null; }
+  var key = VW.rec + '_' + VW.idx;
+  if (VW.photos[key]) { body.innerHTML = '<img src="' + VW.photos[key] + '">'; return; }
+  body.innerHTML = '<div class="vwr-load"><div id="vwrText">讀取中…</div><progress id="vwrProg" value="0" max="100"></progress></div>';
+  try {
+    var start = 0, parts = [], mime = '';
+    while (true) {
+      var r = await rv('fileChunk', VW.rec, VW.idx, start);
+      if (seq !== VW.seq) return; // 已切換或關閉
+      parts.push(vwB64(r.data)); mime = r.mime;
+      var p = document.getElementById('vwrProg'); if (p) p.value = Math.round(r.next / r.total * 100);
+      var tx = document.getElementById('vwrText');
+      if (tx) tx.textContent = '讀取中… ' + (r.next / 1048576).toFixed(1) + '／' + (r.total / 1048576).toFixed(1) + ' MB';
+      if (r.next >= r.total) break;
+      start = r.next;
+    }
+    if (/quicktime/.test(mime)) mime = 'video/mp4'; // iPhone 的 .mov 多數瀏覽器以 mp4 方式可播放
+    var url = URL.createObjectURL(new Blob(parts, { type: mime }));
+    if (/^video\//.test(mime)) {
+      VW.videoUrl = url;
+      body.innerHTML = '<video src="' + url + '" controls autoplay playsinline></video>';
+      body.querySelector('video').onerror = function () {
+        body.innerHTML = '<div class="vwr-load">這支手機的瀏覽器無法播放這個影片格式（常見於 iPhone 的 HEVC 影片）。可改用電腦或 iPhone 觀看。</div>';
+      };
+    } else {
+      VW.photos[key] = url;
+      body.innerHTML = '<img src="' + url + '">';
+    }
+  } catch (e) {
+    if (seq === VW.seq) body.innerHTML = '<div class="vwr-load">讀取失敗：' + esc(e.message) + '</div>';
+  }
+}
+
+document.getElementById('vwrClose').onclick = vwClose;
+document.getElementById('vwrPrev').onclick = function () { if (VW.idx > 0) { VW.idx--; vwShow(); } };
+document.getElementById('vwrNext').onclick = function () { if (VW.idx < VW.n - 1) { VW.idx++; vwShow(); } };
+</script>
+
+
+<script>
+var CODE = (function () { var k = (new URLSearchParams(location.search).get('k') || '').toLowerCase(); return /^[0-9a-f]{48}$/.test(k) ? k : ''; })();
+var T = {
+  ja: {
+    title: '安平×塩竈 交流ページ', lang: '中文', posts: '交流ボード', works: '安平の子どもたちの作品', videos: '成果動画',
+    newPost: '投稿する', newHint: '投稿は安平國小の先生が確認してから公開されます。写真は 5 枚まで。子どもの名前など個人情報は書かないでください。',
+    ja: '日本語', zh: '中国語（任意。翻訳があれば）', pick: '写真を選ぶ', send: '送信', sending: '送信中…',
+    sent: '送信しました。確認後に公開されます。', empty: '本文を入力してください。', max5: '写真は 5 枚までです。',
+    anping: '安平國小', japan: '塩竈', pending: '確認待ち', returned: '差し戻し', withdraw: '取り消す', withdrawQ: 'この投稿を取り消しますか？',
+    noPosts: 'まだ投稿はありません。', worksHint: '安平の先生が選んだ写真と動画です。子どもの名前は表示されません。',
+    noWorks: 'まだ作品はありません。', play: '▶ 再生', yt: 'YouTube で見る', photo: '写真', video: '動画', loading: '読み込み中…',
+    items: '件', foot: 'このページは両校の交流のためのものです。写真・動画の転送、スクリーンショットの共有、SNS への投稿はご遠慮ください。このリンクは先生専用です。',
+    close: '閉じる', prev: '‹ 前へ', next: '次へ ›', note: '先生からのコメント：', bad: 'リンクが不完全です。安平國小の先生にお問い合わせください。'
+  },
+  zh: {
+    title: '安平×塩竈 交流頁', lang: '日本語', posts: '交流留言板', works: '安平學生作品', videos: '成果影片',
+    newPost: '發文', newHint: '貼文由安平國小老師確認後公開。照片最多 5 張。請不要寫學生姓名等個人資料。',
+    ja: '日文（選填）', zh: '中文', pick: '選照片', send: '送出', sending: '送出中…',
+    sent: '已送出，確認後公開。', empty: '請輸入內容。', max5: '照片最多 5 張。',
+    anping: '安平國小', japan: '塩竈', pending: '待確認', returned: '退回', withdraw: '撤回', withdrawQ: '確定撤回這則貼文？',
+    noPosts: '還沒有貼文。', worksHint: '安平老師挑選的照片與影片，不顯示學生姓名。',
+    noWorks: '還沒有作品。', play: '▶ 播放', yt: '在 YouTube 觀看', photo: '照片', video: '影片', loading: '讀取中…',
+    items: '則', foot: '本頁供兩校交流使用，請勿轉傳照片影片、分享截圖或上傳社群網站。此連結為老師專用。',
+    close: '關閉', prev: '‹ 上一個', next: '下一個 ›', note: '老師意見：', bad: '連結不完整，請洽安平國小老師。'
+  }
+};
+var LANG = 'ja';
+try { LANG = localStorage.getItem('xlang') === 'zh' ? 'zh' : 'ja'; } catch (e) { /* 無法存取時用日文 */ }
+var S = { home: null, day: null, cache: {}, thumbs: {}, picked: [] };
+function L(k) { return T[LANG][k]; }
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function msg(id, t, ok) { $(id).innerHTML = t ? '<div class="msg' + (ok ? ' ok' : '') + '">' + esc(t) + '</div>' : ''; }
+function run(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (resolve, reject) {
+    var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+    r[fn].apply(r, args);
+  });
+}
+/** Viewer.html 呼叫後端的方式：自動帶上連結代碼。 */
+function rv(fn) { return run.apply(null, [fn, CODE].concat(Array.prototype.slice.call(arguments, 1))); }
+
+var thumbQueue = [], thumbActive = 0;
+function queueThumb(job) { thumbQueue.push(job); pump(); }
+function pump() {
+  while (thumbActive < 3 && thumbQueue.length) {
+    thumbActive++;
+    thumbQueue.shift()().catch(function () {}).then(function () { thumbActive--; pump(); });
+  }
+}
+function thumbInto(el, id, k, kind) {
+  queueThumb(function () {
+    var q = S.thumbs[id] ? Promise.resolve(S.thumbs[id]) : rv('recordThumbs', id);
+    return q.then(function (srcs) {
+      S.thumbs[id] = srcs;
+      var ph = el.querySelector('.ph');
+      if (srcs[k]) ph.outerHTML = '<img src="' + esc(srcs[k]) + '" alt="">'; else ph.textContent = kind;
+    }).catch(function () { var ph = el.querySelector('.ph'); if (ph) ph.textContent = '×'; });
+  });
+}
+
+function applyLang() {
+  document.documentElement.lang = LANG === 'ja' ? 'ja' : 'zh-Hant';
+  $('hTitle').textContent = L('title'); $('btnLang').textContent = L('lang');
+  $('tPosts').textContent = L('posts'); $('tWorks').textContent = L('works'); $('tVideos').textContent = L('videos');
+  $('lNew').textContent = L('newPost'); $('lNewHint').textContent = L('newHint');
+  $('lJa').textContent = L('ja'); $('lZh').textContent = L('zh');
+  $('btnPick').textContent = L('pick'); $('btnPost').textContent = L('send');
+  $('lWorksHint').textContent = L('worksHint'); $('lFoot').textContent = L('foot');
+  $('vwrClose').textContent = L('close'); $('vwrPrev').textContent = L('prev'); $('vwrNext').textContent = L('next');
+  if (S.home) { renderPosts(); renderDays(); renderVideos(); if (S.day != null) loadDay(); }
+}
+$('btnLang').onclick = function () {
+  LANG = LANG === 'ja' ? 'zh' : 'ja';
+  try { localStorage.setItem('xlang', LANG); } catch (e) { /* 不保存也可以 */ }
+  applyLang();
+};
+Array.prototype.forEach.call(document.querySelectorAll('#mainTabs button'), function (b) {
+  b.onclick = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('#mainTabs button'), function (x) {
+      x.classList.toggle('on', x === b); $(x.getAttribute('data-v')).classList.toggle('hidden', x !== b);
+    });
+    if (b.id === 'tWorks' && S.day == null && S.home.days.length) { S.day = S.home.days[S.home.days.length - 1].day; renderDays(); loadDay(); }
+  };
+});
+
+// ---------------- 交流ボード ----------------
+function renderPosts() {
+  var box = $('postList'); box.innerHTML = '';
+  if (!S.home.posts.length) { box.innerHTML = '<div class="card center hint">' + esc(L('noPosts')) + '</div>'; return; }
+  S.home.posts.forEach(function (p) {
+    var jp = p.source === '塩竈', c = document.createElement('div');
+    c.className = 'card post' + (jp ? ' jp' : '');
+    var main = LANG === 'ja' ? (p.ja || p.zh) : (p.zh || p.ja), alt = LANG === 'ja' ? (p.ja ? p.zh : '') : (p.zh ? p.ja : '');
+    var badge = !p.mine || p.status === '已通過' ? '' : p.status === '退回' ? '<span class="badge ret">' + esc(L('returned')) + '</span>' : '<span class="badge">' + esc(L('pending')) + '</span>';
+    c.innerHTML = '<div><span class="src">' + esc(jp ? L('japan') : L('anping')) + '</span><b>' + esc(p.author) + '</b>' + badge +
+      ' <span class="hint">' + esc(p.created) + '</span></div><div class="body">' + esc(main) + '</div>' + (alt ? '<div class="alt">' + esc(alt) + '</div>' : '') +
+      (p.mine && p.status === '退回' && p.note ? '<div class="msg">' + esc(L('note') + p.note) + '</div>' : '');
+    if (p.files) {
+      var g = document.createElement('div'); g.className = 'gal';
+      for (var k = 0; k < p.files; k++) (function (k) {
+        var it = document.createElement('div'); it.className = 'gi'; it.innerHTML = '<div class="ph">' + esc(L('loading')) + '</div>';
+        it.onclick = function () { openViewer(p.id, k, p.files, '照片'); };
+        g.appendChild(it); thumbInto(it, p.id, k, L('photo'));
+      })(k);
+      c.appendChild(g);
+    }
+    if (p.mine && (p.status === '待審' || p.status === '退回')) {
+      var b = document.createElement('button'); b.className = 'ghost'; b.style.marginTop = '8px'; b.textContent = L('withdraw');
+      b.onclick = function () {
+        if (!confirm(L('withdrawQ'))) return;
+        b.disabled = true;
+        rv('withdrawPost', p.id).then(loadHome).catch(function (e) { b.disabled = false; msg('globalMsg', e.message); });
+      };
+      c.appendChild(b);
+    }
+    box.appendChild(c);
+  });
+}
+
+function compressImage(file) {
+  return new Promise(function (resolve) {
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var w = img.naturalWidth, h = img.naturalHeight, scale = Math.min(1, 1600 / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { resolve(b || file); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+    img.src = url;
+  });
+}
+function toBase64(blob) {
+  return new Promise(function (resolve, reject) {
+    var r = new FileReader();
+    r.onload = function () { resolve(String(r.result).split(',')[1]); };
+    r.onerror = function () { reject(r.error); };
+    r.readAsDataURL(blob);
+  });
+}
+function renderPicked() {
+  var box = $('pThumbs'); box.innerHTML = '';
+  S.picked.forEach(function (p, i) {
+    var t = document.createElement('div'); t.className = 't';
+    t.innerHTML = '<img alt=""><button type="button">✕</button>';
+    t.querySelector('img').src = p.url;
+    t.querySelector('button').onclick = function () { URL.revokeObjectURL(p.url); S.picked.splice(i, 1); renderPicked(); };
+    box.appendChild(t);
+  });
+}
+$('btnPick').onclick = function () { $('pFile').click(); };
+$('pFile').onchange = function () {
+  var files = Array.prototype.slice.call($('pFile').files || []);
+  $('pFile').value = '';
+  if (S.picked.length + files.length > 5) { msg('postMsg', L('max5')); files = files.slice(0, 5 - S.picked.length); }
+  files.forEach(function (f) { S.picked.push({ file: f, url: URL.createObjectURL(f) }); });
+  renderPicked();
+};
+$('btnPost').onclick = async function () {
+  var text = { ja: $('pJa').value.trim(), zh: $('pZh').value.trim() };
+  if (!text.ja && !text.zh) { msg('postMsg', L('empty')); return; }
+  $('btnPost').disabled = true; $('btnPost').textContent = L('sending'); msg('postMsg', '');
+  try {
+    var ids = [];
+    for (var i = 0; i < S.picked.length; i++) {
+      var blob = await compressImage(S.picked[i].file);
+      var r = await rv('uploadPhoto', blob.type || S.picked[i].file.type, await toBase64(blob));
+      ids.push(r.fileId);
+    }
+    await rv('submitPost', text, ids);
+    S.picked.forEach(function (p) { URL.revokeObjectURL(p.url); }); S.picked = [];
+    $('pJa').value = ''; $('pZh').value = ''; renderPicked();
+    msg('postMsg', L('sent'), true);
+    await loadHome();
+  } catch (e) {
+    msg('postMsg', e.message);
+  }
+  $('btnPost').disabled = false; $('btnPost').textContent = L('send');
+};
+
+// ---------------- 安平の作品 ----------------
+function renderDays() {
+  var tabs = $('days'); tabs.innerHTML = '';
+  if (!S.home.days.length) { $('dayList').innerHTML = '<div class="card center hint">' + esc(L('noWorks')) + '</div>'; return; }
+  S.home.days.forEach(function (d) {
+    var b = document.createElement('button');
+    b.className = d.day === S.day ? 'on' : '';
+    b.innerHTML = 'Day ' + d.day + ' ' + esc(d.date) + '<small>' + d.count + ' ' + esc(L('items')) + '</small>';
+    b.onclick = function () { S.day = d.day; renderDays(); loadDay(); };
+    tabs.appendChild(b);
+  });
+}
+function loadDay() {
+  var day = S.day, box = $('dayList');
+  thumbQueue = [];
+  var p = S.cache[day] ? Promise.resolve(S.cache[day]) : rv('getAnpingDay', day);
+  if (!S.cache[day]) box.innerHTML = '<div class="card center hint">' + esc(L('loading')) + '</div>';
+  p.then(function (list) {
+    if (day !== S.day) return;
+    S.cache[day] = list;
+    box.innerHTML = list.length ? '' : '<div class="card center hint">' + esc(L('noWorks')) + '</div>';
+    var last = null, grid = null;
+    list.forEach(function (g) {
+      var label = g.place + (g.taskName ? '｜' + g.taskName : '');
+      if (label !== last) {
+        box.insertAdjacentHTML('beforeend', '<div class="place">' + esc(label) + '</div>');
+        grid = document.createElement('div'); grid.className = 'gal'; box.appendChild(grid); last = label;
+      }
+      var w = document.createElement('div'); w.className = 'work';
+      var kindLabel = g.kind === '影片' ? '▶ ' + L('video') : (g.files > 1 ? (LANG === 'ja' ? L('photo') + ' ' + g.files + '枚' : g.files + ' 張') : L('photo'));
+      w.innerHTML = '<div class="gi"><div class="ph">' + esc(L('loading')) + '</div><span class="kind">' + esc(kindLabel) + '</span></div>' +
+        (g.caption ? '<div class="cap">' + esc(g.caption) + '</div>' : '');
+      w.querySelector('.gi').onclick = function () { openViewer(g.id, 0, g.files, g.kind); };
+      grid.appendChild(w); thumbInto(w, g.id, 0, g.kind === '影片' ? L('video') : L('photo'));
+    });
+  }).catch(function (e) { box.innerHTML = ''; msg('globalMsg', e.message); });
+}
+
+// ---------------- 成果動画 ----------------
+function renderVideos() {
+  var list = S.home.videos, box = $('videoList'); box.innerHTML = '';
+  $('tVideos').classList.toggle('hidden', !list.length);
+  list.forEach(function (v) {
+    var c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<div class="f">' + esc(v.name) + '</div><div class="hint">' + esc(v.scope) + (v.published ? '｜' + esc(v.published) : '') + '</div><p></p>';
+    if (v.hasFile) {
+      var b = document.createElement('button'); b.textContent = L('play');
+      b.onclick = function () { openViewer(v.id, 0, 1, '影片'); };
+      c.appendChild(b);
+    }
+    if (v.youtube) c.insertAdjacentHTML('beforeend', '<a class="btn" href="' + esc(v.youtube) + '" target="_blank" rel="noopener">' + esc(L('yt')) + '</a>');
+    box.appendChild(c);
+  });
+}
+
+function loadHome() {
+  return rv('getExchangeHome').then(function (h) {
+    S.home = h; msg('globalMsg', '');
+    $('app').classList.remove('hidden');
+    $('newPostCard').classList.toggle('hidden', !h.canPost);
+    renderPosts(); renderDays(); renderVideos();
+  });
+}
+
+(function init() {
+  applyLang();
+  if (!CODE) { msg('globalMsg', L('bad')); return; }
+  $('globalMsg').innerHTML = '<div class="card center hint">' + esc(L('loading')) + '</div>';
+  loadHome().catch(function (e) { msg('globalMsg', e.message); });
+})();
+</script>
+</body>
+</html>
