@@ -70,31 +70,74 @@
   dialog::backdrop { background:rgba(0,0,0,.4); }
   .mine .act { cursor:default; }
   .hidden { display:none !important; }
-  footer { text-align:center; color:var(--muted); font-size:13px; padding:20px 16px 30px; }
   .rolebar { background:var(--role); color:#fff; border-radius:12px; padding:10px 14px; margin-bottom:14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .rolebar b { flex:1; }
   .rolebar button { background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.6); border-radius:16px; padding:4px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  /* 2026-12-21 首頁改版：校徽、主視覺、交流宗旨、時間軸與倒數、歷年回顧、相關連結 */
+  .logo { flex:none; width:46px; height:46px; border-radius:50%; background:#fff var(--logo) center/88% no-repeat; box-shadow:0 0 0 3px rgba(255,255,255,.5); }
+  .hero { position:relative; color:#fff; background-color:#5a7890; background-image:linear-gradient(120deg,#4f6d85,#6d8ca3); background-size:cover; background-position:center; min-height:300px; display:flex; align-items:flex-end; overflow:hidden; }
+  .hero.ph { background-image:linear-gradient(rgba(30,45,60,.15),rgba(30,45,60,.6)),var(--cover); }
+  .hero .in { max-width:960px; margin:0 auto; width:100%; padding:36px 20px 74px; position:relative; z-index:1; }
+  .hero .eb { display:inline-block; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.55); border-radius:20px; padding:2px 14px; font-size:14px; }
+  .hero h2 { font-size:36px; margin:10px 0 4px; letter-spacing:2px; line-height:1.3; text-shadow:0 2px 8px rgba(0,0,0,.3); }
+  .hero p { margin:0; font-size:18px; max-width:640px; text-shadow:0 1px 6px rgba(0,0,0,.3); }
+  .hero svg { position:absolute; left:0; bottom:-1px; width:100%; height:60px; display:block; }
+  body.r-s .hero, body.r-p .hero, body.r-t .hero, body.inact .hero { display:none; }
+  .sec { margin:30px 0 0; }
+  .sec > h2 { font-size:23px; margin:0 0 4px; display:flex; align-items:center; gap:10px; }
+  .sec > h2:before { content:""; flex:none; width:28px; height:14px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M0 9c4-6 9-6 14 0s10 6 14 0' fill='none' stroke='%23b56555' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+  .sec > .sub { color:var(--muted); margin:0 0 14px; font-size:15px; white-space:pre-wrap; }
+  .goals { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .goal { margin:0; } .goal .ic { width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:8px; }
+  .goal h3 { margin:0 0 4px; font-size:18px; } .goal p { margin:0; color:#5d5852; font-size:15px; }
+  .focus { display:grid; grid-template-columns:1.3fr 1fr; gap:14px; margin-bottom:14px; }
+  .focus.one { grid-template-columns:1fr; }
+  .focus .card { margin:0; }
+  .count { background:linear-gradient(135deg,#b56555,#c98877); color:#fff; border-radius:14px; padding:20px; }
+  .count .n { font-size:54px; font-weight:bold; line-height:1.1; } .count .n small { font-size:20px; margin-left:6px; }
+  .tl { list-style:none; margin:4px 0 0; padding:0 0 0 18px; border-left:3px solid var(--line); }
+  .tl li { position:relative; padding:0 0 12px 12px; } .tl li:last-child { padding-bottom:0; }
+  .tl li:before { content:""; position:absolute; left:-26px; top:6px; width:13px; height:13px; border-radius:50%; background:#fff; border:3px solid #b8b1a8; }
+  .tl li.done:before { background:var(--real); border-color:var(--real); } .tl li.now:before { border-color:var(--real); box-shadow:0 0 0 4px var(--real-l); }
+  .tl b { display:block; } .tl span { color:var(--muted); font-size:14px; }
+  .partner { display:flex; gap:12px; align-items:center; padding:6px 0; } .partner .fl { font-size:30px; }
+  .partner b { display:block; } .partner span { color:var(--muted); font-size:14px; }
+  .hist { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+  .hist .card { margin:0; padding:14px 16px; } .hist .y { color:var(--real); font-weight:bold; }
+  .hist .it { margin-top:6px; } .hist .it span { color:var(--muted); font-size:14px; display:block; }
+  .hist .card.go { cursor:pointer; } .hist .card.go:hover { box-shadow:0 2px 8px rgba(0,0,0,.1); }
+  .links { display:flex; flex-wrap:wrap; gap:10px; }
+  .links a { background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 14px; color:#34506a; text-decoration:none; font-size:15px; }
+  footer { margin-top:30px; background:#3f566b; color:#e9eef2; text-align:left; padding:0; font-size:14px; }
+  footer .in { max-width:960px; margin:0 auto; padding:20px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  footer .logo { width:52px; height:52px; } footer .t { flex:1; min-width:220px; }
+  @media (max-width:700px) { header h1 { font-size:18px; } .logo { width:40px; height:40px; } .goal p { font-size:14px; } .hero h2 { font-size:27px; } .hero { min-height:260px; } .focus { grid-template-columns:1fr; } }
   .test { background:#fff8e1; border:1px dashed #d8b65a; }
   #busy { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#333; color:#fff; padding:8px 16px; border-radius:20px; font-size:15px; display:none; z-index:40; }
 </style>
 </head>
 <body>
 <header><div class="hwrap">
+  <span class="logo" role="img" aria-label="安平國小校徽"></span>
   <h1 id="hTitle">安平國小國際交流網站<small id="hSchool">臺南市安平區安平國民小學</small></h1>
   <button class="hbtn" id="btnLogin" onclick="openLogin()">登入</button>
 </div></header>
+<div class="hero" id="hero"><div class="in"><span class="eb" id="heroTag">安平國小國際教育</span><h2 id="heroH">安平國小國際交流網站</h2><p id="heroSub"></p></div>
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 0 480 60 720 30 S1200 0 1440 30 V60 H0Z" fill="#f4f1ec"/><path d="M0 40 C240 15 480 65 720 40 S1200 15 1440 40" fill="none" stroke="#b56555" stroke-width="3" opacity=".7"/></svg></div>
 
 <main>
   <div id="mine" class="hidden mine"></div>
   <div id="actView" class="hidden"></div>
 
   <div id="home">
-    <div class="card" id="introCard">
-      <h2>安平國小國際教育</h2>
-      <div class="intro" id="intro"><span class="muted">讀取中…</span></div>
+    <div class="sec" id="goalSec"><h2>交流宗旨</h2><p class="sub" id="intro">讀取中…</p><div class="goals" id="goals"></div></div>
+    <div class="sec" id="actSec"><h2>交流活動</h2><p class="sub">選學年度，看當年的交流行程、時間軸與活動照片</p>
+      <div class="years" id="years"></div>
+      <div id="focus"></div>
+      <div id="acts"></div>
     </div>
-    <div class="years" id="years"></div>
-    <div id="acts"></div>
+    <div class="sec hidden" id="histSec"><h2>歷年回顧</h2><p class="sub">安平國小的國際交流足跡</p><div class="hist" id="hist"></div></div>
+    <div class="sec hidden" id="linkSec"><h2>相關連結</h2><div class="links" id="links"></div></div>
   </div>
 
 
@@ -145,13 +188,13 @@ function openAct(id, tab) {
   $('busy').style.display = 'block';
   api('getActivity', [TOKEN, id], function (d) {
     ACT = d; TAB = tab || TAB || 'it';
-    $('home').classList.add('hidden'); $('mine').classList.add('hidden'); $('actView').classList.remove('hidden');
+    $('home').classList.add('hidden'); $('mine').classList.add('hidden'); $('actView').classList.remove('hidden'); document.body.classList.add('inact');
     drawAct(); window.scrollTo(0, 0);
   }, function (m) { alert(m); });
 }
 function closeAct() {
   ACT = null; TAB = ''; $('actView').classList.add('hidden'); $('actView').innerHTML = '';
-  $('home').classList.remove('hidden'); $('mine').classList.remove('hidden');
+  $('home').classList.remove('hidden'); $('mine').classList.remove('hidden'); document.body.classList.remove('inact');
 }
 function reloadAct() { if (ACT) openAct(ACT.act.id, TAB); }
 function drawAct() {
@@ -1113,7 +1156,7 @@ document.getElementById('meSend').onclick = async function () {
 };
 </script>
 
-<footer><span id="fSchool">© 臺南市安平區安平國民小學</span><br><span id="fContact"></span></footer>
+<footer><div class="in"><span class="logo" role="img" aria-label="安平國小校徽"></span><div class="t"><b id="fName">臺南市安平區安平國民小學</b><br><span id="fContact"></span></div><div id="fSchool">© 臺南市安平區安平國民小學</div></div></footer>
 
 <dialog id="dlg"><div id="dlgBody"></div></dialog>
 <div class="lb" id="lb" onclick="if(event.target.tagName!=='VIDEO'){this.style.display='none';$('lbVid').pause();}"><img id="lbImg" alt=""><video id="lbVid" class="hidden" controls playsinline></video><p id="lbCap"></p></div>
@@ -1146,17 +1189,73 @@ function api(fn, args, ok, fail, tries) {
 }
 
 // ---------- 首頁 ----------
-function loadHome(year) {
+var LOGO = 'data:image/png;base64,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';
+document.documentElement.style.setProperty('--logo', 'url(' + LOGO + ')');
+(function () { var l = document.createElement('link'); l.rel = 'icon'; l.href = LOGO; document.head.appendChild(l); })();
+var FLAGS = { '日本': '🇯🇵', '韓國': '🇰🇷', '南韓': '🇰🇷', '澳洲': '🇦🇺', '紐西蘭': '🇳🇿', '美國': '🇺🇸', '加拿大': '🇨🇦', '英國': '🇬🇧', '新加坡': '🇸🇬', '馬來西亞': '🇲🇾', '泰國': '🇹🇭', '越南': '🇻🇳', '菲律賓': '🇵🇭', '印尼': '🇮🇩', '德國': '🇩🇪', '法國': '🇫🇷', '臺灣': '🇹🇼', '台灣': '🇹🇼' };
+var GOAL_BG = ['#f3e4df', '#e2eaf1', '#e6efe4', '#f4ead9', '#ece4f1', '#e4eeee'];
+function loadHome(year, scroll) {
   api('getPublicHome', [year || '', SHOW_TEST], function (h) {
     H = h;
     if (!h.ready) { $('intro').innerHTML = '<span class="muted">網站建置中，敬請期待。</span>'; return; }
     document.title = h.site.name;
     $('hTitle').innerHTML = esc(h.site.name) + '<small>' + esc(h.site.school) + '</small>';
-    $('fSchool').textContent = '© ' + h.site.school; $('fContact').textContent = h.site.contact || '';
-    $('intro').innerHTML = h.site.intro ? esc(h.site.intro) : '<span class="muted">安平國小與世界各地學校進行實體與線上交流。</span>';
+    $('fName').textContent = h.site.school; $('fSchool').textContent = '© ' + new Date().getFullYear() + ' ' + h.site.school; $('fContact').textContent = h.site.contact || '';
+    drawHero(); drawGoals();
     $('years').innerHTML = h.years.map(function (y) { return '<button class="' + (y.year === h.year ? 'on' : '') + '" onclick="loadHome(\'' + y.year + '\')">' + y.year + ' 學年度' + (y.test ? '（測試）' : '') + '</button>'; }).join('');
-    drawActs();
+    drawFocus(); drawActs(); drawHist(); drawLinks();
+    if (scroll) $('actSec').scrollIntoView({ behavior: 'smooth' });
   });
+}
+function drawHero() {
+  var m = H.home || {};
+  $('heroTag').textContent = m.tag || ''; $('heroTag').classList.toggle('hidden', !m.tag);
+  $('heroH').textContent = m.headline || H.site.name; $('heroSub').textContent = m.sub || '';
+  if (m.cover) { $('hero').style.setProperty('--cover', 'url(' + img(m.cover, 1920) + ')'); $('hero').classList.add('ph'); } else $('hero').classList.remove('ph');
+}
+function drawGoals() {
+  var g = (H.home && H.home.goals) || [];
+  $('intro').innerHTML = H.site.intro ? esc(H.site.intro) : (g.length ? '安平國小推動國際教育的方向' : '<span class="muted">安平國小與世界各地學校進行實體與線上交流。</span>');
+  $('goals').innerHTML = g.map(function (x, i) { return '<div class="card goal"><div class="ic" style="background:' + GOAL_BG[i % GOAL_BG.length] + '">' + esc(x.i) + '</div><h3>' + esc(x.t) + '</h3><p>' + esc(x.x) + '</p></div>'; }).join('');
+}
+function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+/** 時間點狀態：今天（取到跟日期一樣精細，例如只寫年月就比年月）在它之後＝已完成，同一天／同一月＝進行中，之前＝即將到來。 */
+function tlState(list, i) {
+  var d = list[i].d, t = today().slice(0, d.length);
+  return t > d ? 'done' : t === d ? 'now' : '';
+}
+function fmtD(d) { var p = d.split('-'); return p[0] + ' 年' + (p[1] ? ' ' + Number(p[1]) + ' 月' : '') + (p[2] ? ' ' + Number(p[2]) + ' 日' : ''); }
+function drawFocus() {
+  var tl = (H.home && H.home.timeline) || [], t = today();
+  var up = H.activities.filter(function (a) { return a.mode === '實體' && a.start && a.start > t; }).sort(function (a, b) { return a.start.localeCompare(b.start); })[0];
+  var on = H.activities.filter(function (a) { return a.start && a.start <= t && (!a.end || a.end >= t); })[0];
+  var ids = []; H.activities.forEach(function (a) { a.schools.forEach(function (id) { if (ids.indexOf(id) < 0) ids.push(id); }); });
+  var side = '';
+  if (up) {
+    var days = Math.round((new Date(up.start + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5);
+    side += '<div class="count"><div>距離「' + esc(up.name) + '」出發還有</div><div class="n">' + days + '<small>天</small></div><div style="opacity:.9;font-size:15px">' + esc(up.start.replace(/-/g, '/')) + ' 出發</div></div>';
+  } else if (on) {
+    side += '<div class="count"><div>正在進行</div><div class="n" style="font-size:30px">' + esc(on.name) + '</div><div style="opacity:.9;font-size:15px">' + esc(on.start) + '～' + esc(on.end) + '</div></div>';
+  }
+  if (ids.length) side += '<div class="card">' + ids.map(function (id) { var s = schoolOf(id); return '<div class="partner"><span class="fl">' + (FLAGS[s.country] || '🌏') + '</span><div><b>' + esc(s.name) + '</b><span>' + esc([s.country, s.city].filter(String).join('｜')) + (s.local && s.local !== s.name ? '｜' + esc(s.local) : '') + '</span></div></div>'; }).join('') + '</div>';
+  var main = tl.length ? '<div class="card"><h3 style="margin-top:0">' + esc(H.year) + ' 學年度交流時間軸</h3><ul class="tl">' + tl.map(function (r, i) {
+    return '<li class="' + tlState(tl, i) + '"><b>' + esc(r.t) + '</b><span>' + esc(fmtD(r.d)) + (r.n ? '｜' + esc(r.n) : '') + '</span></li>'; }).join('') + '</ul></div>' : '';
+  $('focus').innerHTML = main || side ? '<div class="focus' + (main && side ? '' : ' one') + '">' + main + (side ? '<div style="display:grid;gap:14px;align-content:start">' + side + '</div>' : '') + '</div>' : '';
+}
+function drawHist() {
+  var hs = (H.home && H.home.history) || [];
+  $('histSec').classList.toggle('hidden', !hs.length);
+  $('hist').innerHTML = hs.map(function (g) {
+    var live = /^\d{3}$/.test(g.y) && H.years.some(function (y) { return y.year === g.y; });
+    return '<div class="card' + (live ? ' go" onclick="loadHome(\'' + g.y + '\',1)" title="看這個學年度的活動' : '') + '"><div class="y">' + esc(/^\d{3}$/.test(g.y) ? g.y + ' 學年度' : g.y) + '</div>' + g.items.map(function (it) {
+      return '<div class="it">' + (it.m ? '<span class="tag' + (it.m === '線上' ? ' o' : '') + '" style="display:inline-block;color:#fff;font-size:12px">' + esc(it.m) + '</span> ' : '') + esc(it.t) +
+        '<span>' + esc([it.p, it.s].filter(String).join('｜')) + '</span>' + (it.x ? '<span>' + esc(it.x) + '</span>' : '') + '</div>'; }).join('') + '</div>';
+  }).join('');
+}
+function drawLinks() {
+  var ls = (H.home && H.home.links) || [];
+  $('linkSec').classList.toggle('hidden', !ls.length);
+  $('links').innerHTML = ls.map(function (l) { return /^https:\/\//.test(l.u) ? '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + ' ↗</a>' : ''; }).join('');
 }
 function schoolOf(id) { var s = (H.schools || []).filter(function (x) { return x.id === id; })[0]; return s || { name: id, country: '', city: '' }; }
 function img(f, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(f) + '=w' + (w || 400); }
