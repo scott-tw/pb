@@ -1,0 +1,327 @@
+<!-- 由 國際交流系統/tools/產生家長與交流頁.js 自動產生，請勿直接修改（來源：家長頁/Index.html、共用/Viewer.html） -->
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>交流影像｜家長觀看</title>
+<script>
+// 以背景 POST 取代 google.script.run（只開放 Apps Script 端 API_FNS 列出的函式，每個函式仍會驗證代碼）
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbxwoPatvT5dMaVdztqPhE6O2BWq_VjVkV0Vv6orQbD2y-sqzvEAkjdZpzAAnV2Jtv5F/exec";
+  function call(fn, args, ok, bad) {
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow', credentials: 'omit' })
+      .then(function (r) { return r.json(); })
+      .then(function (o) { if (o && o.ok) { if (ok) ok(o.val); } else if (bad) bad(new Error((o && o.err) || '系統忙碌中，請稍後再試。')); })
+      .catch(function () { if (bad) bad(new Error('連線失敗，請檢查網路後再試一次。')); });
+  }
+  function mk(ok, bad) {
+    return new Proxy({}, { get: function (t, k) {
+      if (k === 'withSuccessHandler') return function (f) { return mk(f, bad); };
+      if (k === 'withFailureHandler') return function (f) { return mk(ok, f); };
+      return function () { call(k, Array.prototype.slice.call(arguments), ok, bad); };
+    } });
+  }
+  window.google = { script: { run: mk(null, null) } };
+})();
+</script>
+<style>
+  :root { --main: #1a5f8f; --main-l: #e7f1f8; --ng: #c5221f; --bg: #f5f6f8; --line: #e3e5e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif; background: var(--bg); color: #222; font-size: 16px; }
+  header { background: var(--main); color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 17px; margin: 0; }
+  main { padding: 14px; max-width: 760px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 10px 14px; background: var(--main); color: #fff; cursor: pointer; }
+  a.btn { display: inline-block; text-decoration: none; border-radius: 10px; padding: 10px 14px; background: var(--main-l); color: var(--main); margin-left: 6px; }
+  .hint { color: #5f6368; font-size: 14px; }
+  .f { font-weight: 600; margin-bottom: 4px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; }
+  .tabs button { flex: 0 0 auto; padding: 8px 12px; background: #fff; color: var(--main); border: 1px solid var(--line); line-height: 1.25; }
+  .tabs button.on { background: var(--main); color: #fff; }
+  .tabs small { display: block; font-size: 12px; opacity: .8; }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .gal .gi { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #ddd; cursor: pointer; }
+  .gal .gi img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gal .gi .ph { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #666; }
+  .gal .gi .kind { position: absolute; right: 4px; top: 4px; font-size: 11px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 0 5px; }
+  .vlist { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+  .vrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border-radius: 10px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,.07); }
+  .vrow .t { min-width: 0; }
+  .vrow .t div { overflow-wrap: anywhere; }
+  .vrow button { flex: 0 0 auto; padding: 8px 12px; }
+  .place { margin: 14px 0 6px; font-weight: 600; color: var(--main); }
+  .msg { padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-size: 15px; background: #fde8e7; color: var(--ng); }
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+  .mtabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .mtabs button { flex: 1; background: #fff; color: var(--main); border: 1px solid var(--line); font-weight: 600; }
+  .mtabs button.on { background: var(--main); color: #fff; }
+  .it-day { font-weight: 600; color: var(--main); margin-bottom: 8px; }
+  .it-row { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+  .it-slot { flex: 0 0 3em; color: #5f6368; font-size: 14px; padding-top: 1px; }
+  .it-place { font-weight: 600; }
+  .it-name { color: #444; font-size: 14px; }
+  .it-stay { margin-top: 8px; font-size: 14px; color: #5f6368; border-top: 1px solid var(--line); padding-top: 8px; }
+</style>
+</head>
+<body>
+<header><h1 id="hTitle">交流影像｜家長觀看</h1></header>
+<main>
+  <div id="globalMsg"></div>
+  <div id="app" class="hidden">
+    <div class="mtabs"><button id="tabItin" class="on">行程表</button><button id="tabPhotos">照片影片</button></div>
+    <div id="vItin"></div>
+    <div id="vPhotos" class="hidden">
+      <div id="videos"></div>
+      <div id="days" class="tabs"></div>
+      <div id="dayInfo" class="hint"></div>
+      <div id="dayList"></div>
+    </div>
+    <p class="hint">這裡的照片和影片由帶隊老師挑選。為保護孩子與日方學生，請勿轉傳、截圖分享或上傳到社群網站。這條連結是給本班家長的，請不要轉給其他人。</p>
+  </div>
+</main>
+<!-- 看大圖／播影片（交流平台與管理後台共用，兩邊放相同的檔案）。
+     需要主頁面提供：rv(函式名稱, 參數…) 回傳 Promise、esc()。
+     檔案由後端分段讀出再在手機上組回來，雲端硬碟不必開分享。 -->
+<style>
+  .vwr { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 50; display: flex; flex-direction: column; color: #fff; }
+  .vwr-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; gap: 8px; }
+  .vwr-bar button { background: rgba(255,255,255,.2); color: #fff; padding: 8px 14px; }
+  .vwr-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 6px; }
+  .vwr-body img, .vwr-body video { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .vwr-load { text-align: center; width: 80%; max-width: 360px; font-size: 15px; }
+  .vwr-load progress { width: 100%; height: 12px; margin-top: 8px; }
+  .vwr-nav { display: flex; justify-content: space-between; padding: 10px 12px 18px; }
+  .vwr-nav button { background: rgba(255,255,255,.2); color: #fff; padding: 10px 22px; font-size: 20px; }
+</style>
+<div id="vwr" class="vwr hidden">
+  <div class="vwr-bar"><span id="vwrInfo"></span><button id="vwrClose" type="button">關閉</button></div>
+  <div class="vwr-body" id="vwrBody"></div>
+  <div class="vwr-nav"><button id="vwrPrev" type="button">‹ 上一個</button><button id="vwrNext" type="button">下一個 ›</button></div>
+</div>
+<script>
+var VW = { rec: null, idx: 0, n: 0, kind: '', seq: 0, photos: {}, videoUrl: null };
+
+/** 開啟檢視器：recordId 紀錄、index 第幾個檔案、count 檔案數、kind 照片／影片。 */
+function openViewer(recordId, index, count, kind) {
+  VW.rec = recordId; VW.idx = index || 0; VW.n = count || 1; VW.kind = kind;
+  document.getElementById('vwr').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  vwShow();
+}
+
+function vwClose() {
+  VW.seq++;
+  document.getElementById('vwr').classList.add('hidden');
+  document.getElementById('vwrBody').innerHTML = '';
+  document.body.style.overflow = '';
+  if (VW.videoUrl) { URL.revokeObjectURL(VW.videoUrl); VW.videoUrl = null; }
+}
+
+function vwB64(s) {
+  var bin = atob(s), arr = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+async function vwShow() {
+  var seq = ++VW.seq, body = document.getElementById('vwrBody');
+  document.getElementById('vwrInfo').textContent = VW.kind + (VW.n > 1 ? '　' + (VW.idx + 1) + '／' + VW.n : '');
+  document.getElementById('vwrPrev').style.visibility = VW.idx > 0 ? 'visible' : 'hidden';
+  document.getElementById('vwrNext').style.visibility = VW.idx < VW.n - 1 ? 'visible' : 'hidden';
+  if (VW.videoUrl) { URL.revokeObjectURL(VW.videoUrl); VW.videoUrl = null; }
+  var key = VW.rec + '_' + VW.idx;
+  if (VW.photos[key]) { body.innerHTML = '<img src="' + VW.photos[key] + '">'; return; }
+  body.innerHTML = '<div class="vwr-load"><div id="vwrText">讀取中…</div><progress id="vwrProg" value="0" max="100"></progress></div>';
+  try {
+    var start = 0, parts = [], mime = '';
+    while (true) {
+      var r = await rv('fileChunk', VW.rec, VW.idx, start);
+      if (seq !== VW.seq) return; // 已切換或關閉
+      parts.push(vwB64(r.data)); mime = r.mime;
+      var p = document.getElementById('vwrProg'); if (p) p.value = Math.round(r.next / r.total * 100);
+      var tx = document.getElementById('vwrText');
+      if (tx) tx.textContent = '讀取中… ' + (r.next / 1048576).toFixed(1) + '／' + (r.total / 1048576).toFixed(1) + ' MB';
+      if (r.next >= r.total) break;
+      start = r.next;
+    }
+    if (/quicktime/.test(mime)) mime = 'video/mp4'; // iPhone 的 .mov 多數瀏覽器以 mp4 方式可播放
+    var url = URL.createObjectURL(new Blob(parts, { type: mime }));
+    if (/^video\//.test(mime)) {
+      VW.videoUrl = url;
+      body.innerHTML = '<video src="' + url + '" controls autoplay playsinline></video>';
+      body.querySelector('video').onerror = function () {
+        body.innerHTML = '<div class="vwr-load">這支手機的瀏覽器無法播放這個影片格式（常見於 iPhone 的 HEVC 影片）。可改用電腦或 iPhone 觀看。</div>';
+      };
+    } else {
+      VW.photos[key] = url;
+      body.innerHTML = '<img src="' + url + '">';
+    }
+  } catch (e) {
+    if (seq === VW.seq) body.innerHTML = '<div class="vwr-load">讀取失敗：' + esc(e.message) + '</div>';
+  }
+}
+
+document.getElementById('vwrClose').onclick = vwClose;
+document.getElementById('vwrPrev').onclick = function () { if (VW.idx > 0) { VW.idx--; vwShow(); } };
+document.getElementById('vwrNext').onclick = function () { if (VW.idx < VW.n - 1) { VW.idx++; vwShow(); } };
+</script>
+
+
+<script>
+var CODE = (function () { var k = (new URLSearchParams(location.search).get('k') || '').toLowerCase(); return /^[0-9a-f]{48}$/.test(k) ? k : ''; })();
+var S = { home: null, day: null, thumbs: {}, cache: {} };
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function showErr(t) { $('globalMsg').innerHTML = t ? '<div class="msg">' + esc(t) + '</div>' : ''; }
+function run(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (resolve, reject) {
+    var r = google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+    r[fn].apply(r, args);
+  });
+}
+/** Viewer.html 呼叫後端的方式：自動帶上家庭代碼。 */
+function rv(fn) { return run.apply(null, [fn, CODE].concat(Array.prototype.slice.call(arguments, 1))); }
+
+// 縮圖一次最多讀 3 個
+var thumbQueue = [], thumbActive = 0;
+function queueThumb(job) { thumbQueue.push(job); pump(); }
+function pump() {
+  while (thumbActive < 3 && thumbQueue.length) {
+    thumbActive++;
+    thumbQueue.shift()().catch(function () {}).then(function () { thumbActive--; pump(); });
+  }
+}
+
+function showMainTab(which) {
+  var itin = which === 'itin';
+  $('vItin').classList.toggle('hidden', !itin);
+  $('vPhotos').classList.toggle('hidden', itin);
+  $('tabItin').className = itin ? 'on' : '';
+  $('tabPhotos').className = itin ? '' : 'on';
+}
+$('tabItin').onclick = function () { showMainTab('itin'); };
+$('tabPhotos').onclick = function () { showMainTab('photos'); };
+
+function renderItinerary(list) {
+  var box = $('vItin');
+  if (!list.length) { box.innerHTML = '<div class="card center hint">行程表還沒有資料</div>'; return; }
+  box.innerHTML = list.map(function (d) {
+    return '<div class="card"><div class="it-day">Day ' + esc(d.day) + (d.date ? '　' + esc(d.date) : '') + '</div>' +
+      d.items.map(function (it) {
+        return '<div class="it-row"><div class="it-slot">' + esc(it.slot) + '</div><div><div class="it-place">' + esc(it.place) + '</div>' +
+          (it.name ? '<div class="it-name">' + esc(it.name) + '</div>' : '') + '</div></div>';
+      }).join('') +
+      (d.stay ? '<div class="it-stay">住宿：' + esc(d.stay) + '</div>' : '') + '</div>';
+  }).join('') + '<p class="hint">行程與時間可能依當天狀況調整，以帶隊老師通知為準。</p>';
+}
+
+/** 學生影片列：第 N 組 名字＋片頭，按播放。 */
+function studentVideoRows(list) {
+  var wrap = document.createElement('div'); wrap.className = 'vlist';
+  list.forEach(function (v) {
+    var r = document.createElement('div'); r.className = 'vrow';
+    r.innerHTML = '<div class="t"><div><b>第 ' + esc(v.group) + ' 組　' + esc(v.name) + '</b></div><div class="hint">' + esc(v.title) + '｜' + esc(v.seconds) + ' 秒</div></div>';
+    var b = document.createElement('button'); b.textContent = '▶ 播放';
+    b.onclick = function () { openViewer(v.id, 0, 1, '影片'); };
+    r.appendChild(b); wrap.appendChild(r);
+  });
+  return wrap;
+}
+
+function renderVideos(list) {
+  var box = $('videos'); box.innerHTML = '';
+  var summary = (S.home.studentVideos || []).filter(function (v) { return v.type === '總結'; });
+  if (summary.length) {
+    box.insertAdjacentHTML('beforeend', '<div class="f">🎞 孩子們的交流影片</div>');
+    box.appendChild(studentVideoRows(summary));
+  }
+  if (!list.length) return;
+  box.insertAdjacentHTML('beforeend', '<div class="f">🎬 成果影片</div>');
+  list.forEach(function (v) {
+    var c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<div class="f">' + esc(v.name) + '</div><div class="hint">' + esc(v.scope) + (v.published ? '｜' + esc(v.published) + ' 發布' : '') + '</div><p></p>';
+    if (v.hasFile) {
+      var b = document.createElement('button'); b.textContent = '▶ 播放';
+      b.onclick = function () { openViewer(v.id, 0, 1, '影片'); };
+      c.appendChild(b);
+    }
+    if (v.youtube) c.insertAdjacentHTML('beforeend', '<a class="btn" href="' + esc(v.youtube) + '" target="_blank" rel="noopener">在 YouTube 觀看</a>');
+    box.appendChild(c);
+  });
+}
+
+function renderDays() {
+  var tabs = $('days'); tabs.innerHTML = '';
+  S.home.days.forEach(function (d) {
+    var b = document.createElement('button');
+    b.className = d.day === S.day ? 'on' : '';
+    b.innerHTML = 'Day ' + d.day + ' ' + esc(d.date) + '<small>' + (d.count ? d.count + ' 則' : '尚無') + '</small>';
+    b.onclick = function () { S.day = d.day; renderDays(); loadDay(); };
+    tabs.appendChild(b);
+  });
+}
+
+function loadDay() {
+  var day = S.day, d = S.home.days.filter(function (x) { return x.day === day; })[0];
+  $('dayInfo').textContent = d && d.places.length ? '行程：' + d.places.join('、') : '';
+  var box = $('dayList');
+  thumbQueue = [];
+  var p = S.cache[day] ? Promise.resolve(S.cache[day]) : rv('getParentDay', day);
+  if (!S.cache[day]) box.innerHTML = '<div class="card center hint">讀取中…</div>';
+  p.then(function (list) {
+    if (day !== S.day) return;
+    S.cache[day] = list;
+    var dv = (S.home.studentVideos || []).filter(function (v) { return v.type === '每日' && v.day === day; });
+    box.innerHTML = list.length || dv.length ? '' : '<div class="card center hint">這一天還沒有老師挑選的照片或影片</div>';
+    if (dv.length) {
+      box.insertAdjacentHTML('beforeend', '<div class="place">🎬 孩子們的每日影片（' + dv.length + ' 支）</div>');
+      box.appendChild(studentVideoRows(dv));
+    }
+    var lastPlace = null, grid = null;
+    list.forEach(function (g) {
+      var label = g.place + (g.taskName ? '｜' + g.taskName : '');
+      if (label !== lastPlace) {
+        box.insertAdjacentHTML('beforeend', '<div class="place">' + esc(label) + '</div>');
+        grid = document.createElement('div'); grid.className = 'gal'; box.appendChild(grid); lastPlace = label;
+      }
+      var it = document.createElement('div'); it.className = 'gi';
+      it.innerHTML = '<div class="ph">讀取中</div><span class="kind">' + (g.kind === '影片' ? '▶ 影片' : (g.files > 1 ? g.files + ' 張' : '照片')) + '</span>';
+      it.onclick = function () { openViewer(g.id, 0, g.files, g.kind); };
+      grid.appendChild(it);
+      queueThumb(function () {
+        var q = S.thumbs[g.id] ? Promise.resolve(S.thumbs[g.id]) : rv('recordThumbs', g.id);
+        return q.then(function (srcs) {
+          if (srcs[0]) { S.thumbs[g.id] = srcs; it.querySelector('.ph').outerHTML = '<img src="' + esc(srcs[0]) + '">'; }
+          else it.querySelector('.ph').textContent = g.kind;
+        }).catch(function () { it.querySelector('.ph').textContent = '讀取失敗'; });
+      });
+    });
+  }).catch(function (e) { box.innerHTML = ''; showErr(e.message); });
+}
+
+(function init() {
+  if (!CODE) { showErr('連結不完整，請從老師給的連結重新開啟。'); return; }
+  $('globalMsg').innerHTML = '<div class="card center hint">讀取中…</div>';
+  rv('getParentHome').then(function (h) {
+    S.home = h;
+    showErr('');
+    $('hTitle').textContent = h.title + '｜家長觀看';
+    $('app').classList.remove('hidden');
+    renderVideos(h.videos);
+    renderItinerary(h.itinerary || []);
+    if (!h.days.length) return;
+    var withItems = h.days.filter(function (d) { return d.count; });
+    S.day = (withItems.length ? withItems[withItems.length - 1] : h.days[0]).day; // 預設看最近有內容的一天
+    renderDays(); loadDay();
+    showMainTab(withItems.length || h.videos.length || (h.studentVideos || []).length ? 'photos' : 'itin');   // 有照片影片就先看照片，否則先看行程表
+  }).catch(function (e) { showErr(e.message); });
+})();
+</script>
+</body>
+</html>
